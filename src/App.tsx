@@ -147,7 +147,20 @@ function PublicApp() {
         </section>
 
         <section id="contato" className="border-t border-white/10 bg-[#090b10] px-5 py-16 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-3"><div><div className="mb-4 flex items-center gap-2 text-[#d7b46a]"><MapPin size={18} /><strong className="text-sm uppercase tracking-widest text-white">Localização</strong></div><p className="text-sm leading-7 text-white/50">Endereço configurável no painel administrativo.</p></div><div><div className="mb-4 flex items-center gap-2 text-[#d7b46a]"><Clock3 size={18} /><strong className="text-sm uppercase tracking-widest text-white">Horários</strong></div><p className="text-sm leading-7 text-white/50">Seg — Sex: 9h às 19h<br />Sábado: 9h às 17h</p></div><div><div className="mb-4 flex items-center gap-2 text-[#d7b46a]"><Phone size={18} /><strong className="text-sm uppercase tracking-widest text-white">Contato</strong></div><p className="text-sm leading-7 text-white/50">WhatsApp aguardando credenciais da Meta.</p></div></div>
+          <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-3">
+            <div>
+              <div className="mb-4 flex items-center gap-2 text-[#d7b46a]"><MapPin size={18} /><strong className="text-sm uppercase tracking-widest text-white">Localização</strong></div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Av.+Marechal+Deodoro+159%2C+Assis%2C+SP" target="_blank" rel="noreferrer" className="text-sm leading-7 text-white/55 hover:text-[#d7b46a]">Av. Marechal Deodoro, 159<br />Assis — SP <span className="underline underline-offset-4">Ver no Google Maps</span></a>
+            </div>
+            <div><div className="mb-4 flex items-center gap-2 text-[#d7b46a]"><Clock3 size={18} /><strong className="text-sm uppercase tracking-widest text-white">Horários</strong></div><p className="text-sm leading-7 text-white/50">Seg — Sex: 9h às 19h<br />Sábado: 9h às 17h</p></div>
+            <div>
+              <div className="mb-4 flex items-center gap-2 text-[#d7b46a]"><Phone size={18} /><strong className="text-sm uppercase tracking-widest text-white">Contato</strong></div>
+              <div className="space-y-3 text-sm text-white/55">
+                <a href="https://wa.me/5518996613721?utm_source=chatgpt.com" target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-[#d7b46a]"><Phone size={15} /> WhatsApp</a>
+                <a href="https://www.instagram.com/bm_marechal/" target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-[#d7b46a]"><span className="grid size-4 place-items-center rounded border border-current text-[9px] font-bold">IG</span> @bm_marechal</a>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
 
@@ -159,7 +172,7 @@ function PublicApp() {
       {cartOpen && <Modal title="Seu carrinho" onClose={() => setCartOpen(false)}>
         {checkoutConfirmed ? <div className="py-8 text-center"><Check className="mx-auto text-green-600" size={48} /><h3 className="mt-4 font-serif text-3xl">Pedido registrado</h3><p className="mt-3 text-sm text-[#777]">Pagamento pendente até a retirada ou entrega.</p></div> : cart.length === 0 ? <div className="py-10 text-center text-[#777]">Seu carrinho está vazio.</div> : <><div className="space-y-3">{cart.map((product, index) => <div key={`${product.id}-${index}`} className="flex items-center justify-between border-b border-[#ddd5c6] pb-3"><div><strong>{product.name}</strong><p className="text-sm text-[#777]">{formatCurrency(product.price)}</p></div><button onClick={() => setCart((current) => current.filter((_, itemIndex) => itemIndex !== index))} className="text-[#777]"><Trash2 size={17} /></button></div>)}</div><div className="mt-6 flex justify-between border-t border-[#ddd5c6] pt-5"><strong>Total</strong><strong>{formatCurrency(cartTotal)}</strong></div><button onClick={finishOrder} className="mt-6 w-full bg-[#15161b] py-4 font-bold text-white">Finalizar pedido</button></>}
       </Modal>}
-      <a href="https://wa.me/" target="_blank" rel="noreferrer" className="fixed bottom-5 right-5 z-30 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl" aria-label="WhatsApp"><Phone size={22} fill="currentColor" /></a>
+      <a href="https://wa.me/5518996613721?utm_source=chatgpt.com" target="_blank" rel="noreferrer" className="fixed bottom-5 right-5 z-30 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl" aria-label="WhatsApp"><Phone size={22} fill="currentColor" /></a>
     </div>
   )
 }
@@ -270,7 +283,7 @@ function Reports() {
 }
 
 function SettingsPage() {
-  return <form className="max-w-3xl rounded-sm border border-[#dedacb] bg-white p-6"><h3 className="font-serif text-xl">Dados da barbearia</h3><div className="mt-5 grid gap-4 sm:grid-cols-2"><label className="text-sm font-bold">Nome<input defaultValue="Marechal Barbearia" className="mt-2 w-full border border-[#ddd] px-4 py-3" /></label><label className="text-sm font-bold">Telefone<input placeholder="(00) 00000-0000" className="mt-2 w-full border border-[#ddd] px-4 py-3" /></label><label className="text-sm font-bold sm:col-span-2">Endereço<input placeholder="Rua, número, bairro" className="mt-2 w-full border border-[#ddd] px-4 py-3" /></label></div><div className="mt-6 flex gap-6 text-sm"><label className="flex items-center gap-2"><input type="checkbox" defaultChecked /> Retirada</label><label className="flex items-center gap-2"><input type="checkbox" /> Entrega</label></div><button type="button" className="mt-6 bg-[#171922] px-6 py-3 font-bold text-white">Salvar configurações</button></form>
+  return <form className="max-w-3xl rounded-sm border border-[#dedacb] bg-white p-6"><h3 className="font-serif text-xl">Dados da barbearia</h3><div className="mt-5 grid gap-4 sm:grid-cols-2"><label className="text-sm font-bold">Nome<input defaultValue="Marechal Barbearia" className="mt-2 w-full border border-[#ddd] px-4 py-3" /></label><label className="text-sm font-bold">Telefone<input defaultValue="(18) 99661-3721" className="mt-2 w-full border border-[#ddd] px-4 py-3" /></label><label className="text-sm font-bold sm:col-span-2">Endereço<input defaultValue="Av. Marechal Deodoro, 159, Assis - SP" className="mt-2 w-full border border-[#ddd] px-4 py-3" /></label></div><div className="mt-6 flex gap-6 text-sm"><label className="flex items-center gap-2"><input type="checkbox" defaultChecked /> Retirada</label><label className="flex items-center gap-2"><input type="checkbox" /> Entrega</label></div><button type="button" className="mt-6 bg-[#171922] px-6 py-3 font-bold text-white">Salvar configurações</button></form>
 }
 
 function AppRoutes() {
