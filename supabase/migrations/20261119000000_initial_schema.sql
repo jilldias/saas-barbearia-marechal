@@ -218,7 +218,8 @@ create policy "public can read active products" on public.products for select us
 create policy "public can read categories" on public.categories for select using (active);
 create policy "public can read business settings" on public.business_settings for select using (true);
 create policy "profiles read own row" on public.profiles for select using (id = auth.uid() or public.is_admin());
-create policy "profiles update own row" on public.profiles for update using (id = auth.uid()) with check (id = auth.uid());
+create policy "profiles update own details" on public.profiles for update using (id = auth.uid()) with check (id = auth.uid() and role = 'customer');
+create policy "admins manage profiles" on public.profiles for all using (public.is_admin()) with check (public.is_admin());
 create policy "admins manage private tables" on public.customers for all using (public.is_admin()) with check (public.is_admin());
 create policy "admins manage professionals" on public.professionals for all using (public.is_admin()) with check (public.is_admin());
 create policy "admins manage services" on public.services for all using (public.is_admin()) with check (public.is_admin());
