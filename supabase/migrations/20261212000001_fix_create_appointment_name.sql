@@ -20,8 +20,8 @@ declare
   v_name text;
 begin
   v_name := regexp_replace(trim(p_customer_name), '\s+', ' ', 'g');
-  if v_name = '' then
-    raise exception 'Informe o nome';
+  if v_name = '' or v_name !~ '[[:alpha:]]' then
+    raise exception 'Informe um nome válido';
   end if;
   if length(regexp_replace(p_customer_phone, '\D', '', 'g')) < 8 then
     raise exception 'Telefone inválido';
