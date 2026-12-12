@@ -1,0 +1,10 @@
+export type Service = { id: string | number; name: string; description: string; price: number; duration: number; active: boolean; imageUrl?: string; category?: string }
+export type Product = { id: string | number; name: string; category: string; description: string; price: number; stock: number; image: string; gallery: string[]; active: boolean }
+export type Appointment = { id: string | number; customer: string; phone: string; customerId: string | null; service: string; serviceId: string; serviceCategory: string; price: number; date: string; time: string; startsAt: string; dbStatus: string; status: 'Pendente' | 'Confirmado' | 'Concluído' | 'Cancelado' | 'Não compareceu' }
+export type Customer = { id: string; name: string; phone: string; email: string | null; notes: string; createdAt: string }
+export type OrderRecord = { id: string; customer: string; phone: string; customerId: string | null; total: number; fulfillment: string; status: string; paymentStatus: string; createdAt: string }
+export type PaymentRecord = { amount: number; status: string; createdAt: string; appointmentId: string | null; orderId: string | null; customerId: string | null; serviceId: string | null; paymentMethod: string | null; source: string; description: string | null }
+export type OrderItemRecord = { orderId: string; productId: string; productName: string; quantity: number; unitPrice: number; customerId: string | null; paymentStatus: string; createdAt: string }
+export type BusinessSettings = { name: string; address: string; phone: string; whatsapp: string; deliveryEnabled: boolean; pickupEnabled: boolean }
+export type BusinessHour = { weekday: number; opensAt: string; closesAt: string; active: boolean }
+export type PortfolioItem = { id: string; imagePath: string; imageUrl: string; description: string; originalUrl: string; sortOrder: number; active: boolean }

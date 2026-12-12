@@ -101,11 +101,40 @@ A aplicação utiliza React e TypeScript no frontend, integrados aos serviços d
 A arquitetura contempla:
 
 - **Frontend:** interfaces pública e administrativa desenvolvidas com React e TypeScript.
+- **Organização:** monólito modular no frontend, separado por aplicação, domínios funcionais e recursos compartilhados.
 - **Backend:** serviços do Supabase para operações e integração com os dados.
 - **Banco de dados:** PostgreSQL para persistência das informações.
 - **Autenticação:** Supabase Auth para gerenciamento de usuários.
 - **Segurança:** Row Level Security (RLS) para políticas de controle de acesso aos dados.
 - **Armazenamento:** Supabase Storage para imagens e arquivos.
+- **Operações transacionais:** RPCs existentes no PostgreSQL para regras que precisam ser executadas no banco.
+
+### Organização do frontend
+
+```text
+src/
+├── app/                 # Composição das rotas
+├── modules/             # Área pública e domínios administrativos
+│   ├── appointments/
+│   ├── customers/
+│   ├── dashboard/
+│   ├── finance/
+│   ├── inventory/
+│   ├── orders/
+│   ├── portfolio/
+│   ├── products/
+│   ├── public-site/
+│   ├── reports/
+│   ├── sales/
+│   ├── services/
+│   └── settings/
+├── shared/              # Tipos, formatação e componentes compartilhados
+├── lib/                 # Cliente Supabase único e integração com Storage
+├── App.tsx
+└── main.tsx
+```
+
+`src/app/routes.tsx` mantém as rotas públicas e administrativas. Os componentes de cada domínio ficam próximos ao módulo correspondente; a composição administrativa reutiliza esses componentes e preserva as operações atuais do Supabase. As migrations existentes são mantidas como histórico do banco e não são alteradas pela reorganização do frontend.
 
 ## 🤖 Desenvolvimento AI-First
 

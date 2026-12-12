@@ -1,0 +1,10 @@
+import { useState } from 'react'
+import { EmptyState } from '../../../shared/components'
+import { formatCurrency } from '../../../shared/format'
+import type { OrderRecord } from '../../../shared/types'
+
+export function Orders({ orders, onStatusChange }: { orders: OrderRecord[]; onStatusChange: (order: OrderRecord, status: string, paymentMethod?: string) => void }) {
+  const [paymentMethod, setPaymentMethod] = useState('pix')
+  if (orders.length === 0) return <EmptyState>Nenhum pedido registrado no Supabase.</EmptyState>
+  return <div className="overflow-hidden rounded-sm border border-[#dedacb] bg-white"><div className="border-b border-[#dedacb] p-5 font-serif text-xl">Pedidos ({orders.length})</div>{orders.map((order) => <div key={order.id} className="grid gap-3 border-t border-[#eee] p-4 text-sm sm:grid-cols-[1fr_1fr_1fr_1.5fr_2fr]"><strong title={order.id}>#{order.id.slice(0, 8)}</strong><span>{order.customer} · {order.phone}</span><span>{formatCurrency(order.total)}</span>{order.paymentStatus !== 'paid' && order.status !== 'cancelled' && <select aria-label="Forma de pagamento" value={paymentMethod} onChange={(event) => setPaymentMethod(event.target.value)} className="border border-[#ddd] px-3 py-2"><option value="pix">Pix</option><option value="cash">Dinheiro</option><option value="debit_card">Cartão de débito</option><option value="credit_card">Cartão de crédito</option><option value="other">Outro</option></select>}{order.status === 'cancelled' ? <span className="self-center text-[#777]">Cancelado</span> : <select value={order.status} onChange={(event) => onStatusChange(order, event.target.value, paymentMethod)} className="border border-[#ddd] px-3 py-2"><option value="awaiting_payment">Aguardando pagamento</option><option value="paid">Pago</option><option value="preparing">Em preparação</option><option value="ready_for_pickup">Disponível para retirada</option><option value="shipped">Enviado</option><option value="completed">Concluído</option>{order.paymentStatus !== 'paid' && <option value="cancelled">Cancelado</option>}</select>}</div>)}</div>
+}

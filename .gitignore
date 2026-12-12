@@ -11,8 +11,15 @@ lerna-debug.log*
 node_modules/
 dist/
 dist-ssr/
+build/
+out/
 coverage/
 *.local
+.vite/
+.cache/
+.turbo/
+.next/
+.output/
 
 # Environment files and local secrets
 .env
@@ -40,6 +47,33 @@ test-results/
 .vercel/
 .netlify/
 
+# Local data, exports, and backups
+data/local/
+exports/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.backup
+*.bak
+*.tmp
+
+# Large archives and media not used as application source assets
+*.zip
+*.7z
+*.rar
+*.tar
+*.tgz
+*.tar.gz
+*.sql.gz
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.mp3
+*.psd
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -52,7 +86,7 @@ Thumbs.db
 *.sln
 *.sw?
 *.swp
-*~
+*.swo
 *.bak
 *.tmp
-.env
+*~

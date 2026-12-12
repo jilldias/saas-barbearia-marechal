@@ -1,0 +1,23 @@
+import { useState, type FormEvent } from 'react'
+import { Plus } from 'lucide-react'
+import { EmptyState, LightboxImage } from '../../../shared/components'
+import { formatCurrency } from '../../../shared/format'
+import type { Service } from '../../../shared/types'
+
+export function AdminServices({ services, onToggle, onCreate, onUpdate }: { services: Service[]; onToggle: (service: Service) => void; onCreate: (form: FormData) => Promise<boolean>; onUpdate: (service: Service, form: FormData) => Promise<boolean> }) {
+  const [adding, setAdding] = useState(false)
+  const [editing, setEditing] = useState<string | number | null>(null)
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (await onCreate(new FormData(event.currentTarget))) setAdding(false)
+  }
+  async function submitUpdate(event: FormEvent<HTMLFormElement>, service: Service) {
+    event.preventDefault()
+    if (await onUpdate(service, new FormData(event.currentTarget))) setEditing(null)
+  }
+  return <div>
+    <div className="mb-5 flex items-center justify-between"><h3 className="font-serif text-xl">Serviços ({services.length})</h3><button onClick={() => setAdding(!adding)} className="flex items-center gap-2 bg-[#171922] px-4 py-3 text-sm font-bold text-white"><Plus size={16} /> Novo serviço</button></div>
+    {adding && <form onSubmit={submit} className="mb-5 grid gap-3 rounded-sm border border-[#dedacb] bg-white p-5 md:grid-cols-2"><label className="text-sm">Nome<input name="name" required className="mt-1 w-full border px-3 py-2" /></label><label className="text-sm">Categoria<input name="category" className="mt-1 w-full border px-3 py-2" /></label><label className="text-sm md:col-span-2">Descrição<input name="description" className="mt-1 w-full border px-3 py-2" /></label><label className="text-sm">Preço (R$)<input name="price" type="number" min="0" step="0.01" required className="mt-1 w-full border px-3 py-2" /></label><label className="text-sm">Duração (min)<input name="duration" type="number" min="1" required className="mt-1 w-full border px-3 py-2" /></label><label className="text-sm md:col-span-2">Imagem (JPG, PNG ou WEBP; até 5 MB)<input name="image" type="file" accept="image/jpeg,image/png,image/webp" className="mt-1 block w-full border px-3 py-2" /></label><button className="bg-[#d7b46a] px-4 py-3 font-bold md:col-span-2">Salvar serviço no Supabase</button></form>}
+    {services.length === 0 ? <EmptyState>Nenhum serviço cadastrado no Supabase. Cadastre um serviço para começar.</EmptyState> : <div className="grid gap-4 md:grid-cols-2">{services.map((service) => <div key={service.id} className="rounded-sm border border-[#dedacb] bg-white p-5">{service.imageUrl && <LightboxImage src={service.imageUrl} alt={service.name} className="mb-4 h-40 w-full" />}<div className="flex items-start justify-between"><div><h3 className="font-serif text-xl">{service.name}</h3><p className="mt-2 text-sm text-[#777]">{service.description}</p></div><button onClick={() => onToggle(service)} className={`rounded-full px-3 py-1 text-xs ${service.active ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{service.active ? 'Ativo' : 'Inativo'}</button></div><div className="mt-5 flex items-center justify-between border-t border-[#eee] pt-4"><div><strong>{formatCurrency(service.price)}</strong><span className="ml-3 text-sm text-[#777]">{service.duration} min</span></div><button onClick={() => setEditing(editing === service.id ? null : service.id)} className="text-sm font-bold text-[#9f7b37]">Editar</button></div>{editing === service.id && <form onSubmit={(event) => submitUpdate(event, service)} className="mt-4 grid gap-3 border-t pt-4"><input name="name" required defaultValue={service.name} className="border px-3 py-2" /><input name="category" defaultValue="" placeholder="Categoria" className="border px-3 py-2" /><textarea name="description" defaultValue={service.description} className="border px-3 py-2" /><div className="grid grid-cols-2 gap-3"><input name="price" type="number" min="0" step="0.01" required defaultValue={service.price} className="border px-3 py-2" /><input name="duration" type="number" min="1" required defaultValue={service.duration} className="border px-3 py-2" /></div><input name="image" type="file" accept="image/jpeg,image/png,image/webp" className="border px-3 py-2 text-sm" />{service.imageUrl && <label className="flex items-center gap-2 text-sm"><input name="remove_image" type="checkbox" /> Remover imagem atual</label>}<button className="bg-[#171922] px-4 py-3 font-bold text-white">Salvar alterações</button></form>}</div>)}</div>}
+  </div>
+}
