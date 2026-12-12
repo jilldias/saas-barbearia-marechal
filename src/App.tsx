@@ -638,9 +638,16 @@ function AdminApp() {
     if (!supabase) return
     const statusValue = Object.entries(appointmentStatusLabels).find(([, label]) => label === status)?.[0]
     if (!statusValue) return
-    const { error } = await supabase.from('appointments').update({ status: statusValue }).eq('id', id)
+    const { data, error } = await supabase.rpc('update_appointment_status', {
+      p_appointment_id: id,
+      p_status: statusValue,
+    })
     if (error) {
       setDataError(`Não foi possível atualizar o agendamento: ${error.message}`)
+      return
+    }
+    if (!data) {
+      setDataError('Não foi possível confirmar o agendamento: o registro não foi encontrado ou o usuário não tem permissão.')
       return
     }
     setAppointments((current) => current.map((item) => item.id === id ? { ...item, status, dbStatus: statusValue } : item))

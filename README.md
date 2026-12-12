@@ -17,6 +17,8 @@ npm run dev
 4. Nunca coloque a `service_role` key no frontend.
 5. Configure credenciais de integrações externas somente em Supabase Secrets; nunca no frontend.
 
+O arquivo `.env` é local e ignorado pelo Git. Use `.env.example` apenas como modelo; ele contém placeholders, não credenciais. O frontend deve receber somente a URL do projeto e a publishable/anon key pública. Nunca use `service_role` ou tokens privados em variáveis `VITE_`.
+
 Execute as migrations uma única vez e em ordem crescente. A migration inicial cria as tabelas, políticas RLS, índices, proteção contra conflitos de agenda e a RPC transacional de agendamento. As migrations seguintes protegem os perfis administrativos e acrescentam operações de catálogo, estoque, mídia, portfólio, disponibilidade, pagamentos e registros manuais. Depois de aplicar todas as migrations, configure os horários em **Admin → Horários** para liberar a agenda pública.
 
 O painel inclui lançamentos manuais de atendimento e venda, liquidação de pedidos com atualização de estoque, e resumos financeiros diário, semanal e mensal. O envio automático pelo WhatsApp ainda depende da configuração da Meta e de uma função de envio no Supabase; o link de contato não habilita notificações automáticas.
