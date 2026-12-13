@@ -58,7 +58,9 @@ A aplicação aguarda implantação definitiva e configuração de um domínio p
 </p>
 
 <p align="center">
-  A publicação será disponibilizada após a implantação e configuração do domínio.
+  <a href="https://barbearia-marechal.acaciojillian.workers.dev/">
+    <strong>🌐 ACESSAR BARBEARIA MARECHAL</strong>
+  </a>
 </p>
 
 ### Painel administrativo
@@ -167,6 +169,6 @@ Por envolver informações reais, os dados pessoais e operacionais devem ser tra
 Desenvolvimento de software | Integração de sistemas
 
 - GitHub: [@jilldias](https://github.com/jilldias)
-- Projeto aguardando implantação e configuração de domínio.
+- Aplicação: [Barbearia Marechal](https://barbearia-marechal.acaciojillian.workers.dev/)
 
 ---
