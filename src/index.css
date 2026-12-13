@@ -10,6 +10,8 @@
   --gold: #c8a96b;
   --ink: #0b0b0b;
   --cream: #f6f2ea;
+  --brand-gold: #d7b46a;
+  --brand-ink: #090b10;
 }
 
 * { box-sizing: border-box; }
@@ -19,3 +21,8 @@ button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button, a { cursor: pointer; }
 input, select, textarea { outline: none; }
+:focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 3px; }
+html { scroll-padding-top: 96px; }
+button, a { transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+button:disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }

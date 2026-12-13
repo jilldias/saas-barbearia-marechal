@@ -1,4 +1,4 @@
-import { BarChart3, CalendarDays, Clock3, DollarSign, LayoutDashboard, Menu, Package, Settings, ShoppingBag, ShoppingCart, UserRound, Users, X, Scissors, LogOut, Plus, Bell, Images } from 'lucide-react'
+import { BarChart3, CalendarDays, Clock3, DollarSign, LayoutDashboard, Menu, Package, Settings, ShoppingBag, ShoppingCart, UserRound, Users, X, Scissors, LogOut, Plus, Images } from 'lucide-react'
 import { isSupabaseConfigured } from '../../../lib/supabase'
 import { Logo } from '../../../shared/components'
 import { Agenda } from '../../appointments/components/Agenda'
@@ -77,13 +77,13 @@ export function AdminPage() {
 
   return (
     <div className="min-h-screen bg-[#f2f0e9] text-[#171922]">
-      <aside className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#10121a] text-white transition lg:translate-x-0 ${mobileMenu ? 'translate-x-0' : '-translate-x-full'}`}>
+      <aside className={`fixed inset-y-0 left-0 z-50 w-72 border-r border-white/5 bg-[#10121a] text-white shadow-2xl transition lg:translate-x-0 ${mobileMenu ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex h-24 items-center justify-between px-5"><Logo compact /><button onClick={() => setMobileMenu(false)} className="lg:hidden"><X /></button></div>
-        <nav className="grid px-3">{nav.map(([name, Icon]) => <button key={name} onClick={() => { setSection(name); setMobileMenu(false) }} className={`flex items-center gap-3 rounded-sm px-4 py-3 text-left text-sm ${section === name ? 'bg-[#d7b46a] font-bold text-black' : 'text-white/60 hover:bg-white/5 hover:text-white'}`}><Icon size={18} />{name}</button>)}</nav>
+        <p className="px-7 pb-3 pt-2 text-[10px] font-bold uppercase tracking-[.22em] text-white/35">Gestão</p><nav className="grid gap-1 px-3">{nav.map(([name, Icon]) => <button key={name} onClick={() => { setSection(name); setMobileMenu(false) }} className={`flex items-center gap-3 rounded-lg px-4 py-3 text-left text-sm ${section === name ? 'bg-[#d7b46a] font-bold text-black shadow-md shadow-black/10' : 'text-white/60 hover:bg-white/5 hover:text-white'}`}><Icon size={18} />{name}</button>)}</nav>
         <button onClick={logout} className="absolute bottom-5 left-3 flex w-[264px] items-center gap-3 px-4 py-3 text-sm text-white/50"><LogOut size={18} /> Sair</button>
       </aside>
       <div className="lg:ml-72">
-        <header className="flex h-20 items-center justify-between border-b border-[#d8d4c8] bg-white px-5 lg:px-8"><div className="flex items-center gap-3"><button onClick={() => setMobileMenu(true)} className="lg:hidden"><Menu /></button><div><p className="text-xs text-[#777]">Painel administrativo</p><h1 className="font-serif text-2xl">{section}</h1></div></div><div className="flex items-center gap-3"><button className="relative grid size-10 place-items-center rounded-full border border-[#ddd]"><Bell size={17} /><span className="absolute right-1 top-1 size-2 rounded-full bg-red-500" /></button><div className="grid size-10 place-items-center rounded-full bg-[#171922] text-white"><UserRound size={18} /></div></div></header>
+        <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-[#e8e4dc] bg-white/95 px-5 backdrop-blur lg:px-8"><div className="flex items-center gap-3"><button onClick={() => setMobileMenu(true)} className="grid size-10 place-items-center rounded-lg border border-[#e8e4dc] lg:hidden" aria-label="Abrir navegação"><Menu /></button><div><p className="text-xs text-[#777]">Barbearia Marechal · Administração</p><h1 className="font-serif text-2xl">{section}</h1></div></div><div className="grid size-10 place-items-center rounded-full bg-[#f4eedf] text-[#9f7b37]"><UserRound size={18} /></div></header>
         <main className="p-5 lg:p-8">
           {dataError && <p role="alert" className="mb-5 border border-red-200 bg-red-50 p-4 text-sm text-red-800">{dataError}</p>}
           {dataLoading ? <p className="rounded-sm border border-[#dedacb] bg-white p-8 text-center text-[#777]">Carregando dados do Supabase...</p> : <>
